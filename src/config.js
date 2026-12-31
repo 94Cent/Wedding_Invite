@@ -35,14 +35,19 @@ const C = {
   ],
   photos: [g1, g2, g3, g4, g5, g6, g7, g8],
   dress: "Elegant formal · Colours of the day",
-  colors: ["#800020", "#e8d5b5", "#faf6f6","#d4af37"],
+ colors: [
+  { name: "Burgundy", hex: "#800020" },
+  { name: "Beige", hex: "#e8d5b5" },
+  { name: "Ivory", hex: "#faf6f6" },
+  { name: "Gold", hex: "#d4af37" },
+],
   dressPics: [], // [her, him]
   gift: "Your love is enough, but if you wish to bless us further:",
 acct: [
   "0255521876 · GTBank · Omotayo Vincent",
   "1380987097 · Access Bank · Adeleye Ayobami Tina",
 ],  
-wa: "2348034328326", // WhatsApp number, no +
+rsvpEmbed: "https://docs.google.com/forms/d/e/1FAIpQLScSGCZQynpGpqxqMwCqtMh3_8mXuwxwhzgRJu3kGRABgc_wAA/viewform?embedded=true",
   rsvpBy: "Kindly respond by 10th February 2027",
   quiz: [
     ["Where did we first meet?", ["A party", "Church", "School", "Online"], 1],

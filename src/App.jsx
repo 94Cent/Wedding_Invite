@@ -82,7 +82,11 @@ export default function App() {
       </Section>
 
       <Section id="dress" title="Dress Code" sub={C.dress}>
-        <div className="sw">{C.colors.map((c) => <i key={c} style={{ background: c }} />)}</div>
+      <div className="sw">
+  {C.colors.map((c) => (
+    <i key={c.hex} tabIndex={0} data-name={c.name} title={c.name} style={{ background: c.hex }} />
+  ))}
+</div>
         <div className="gal">
           {["For her", "For him"].map((l, i) => (
             <div key={l} style={tile(C.dressPics[i], i + 2)}>{!C.dressPics[i] && l}</div>
@@ -90,16 +94,26 @@ export default function App() {
         </div>
       </Section>
 
-      <Section id="gift" title="Gifting" sub="Your presence is our greatest gift">
+      <Section id="gift" title="Gifting" sub="Your presence is the greatest gift we could ask for. However, should you wish to bless us with a gift, we would be most grateful for your kind gesture">
 {C.acct.map((a) => <b className="acct" key={a}>{a}</b>)}      </Section>
 
       <Section id="quiz" title="How Well Do You Know Us?" sub="Tap an answer">
         <Quiz questions={C.quiz} />
       </Section>
 
-      <Section id="rsvp" title="RSVP" sub={C.rsvpBy}>
-        <a className="btn" href={wa} target="_blank" rel="noopener noreferrer">Confirm Attendance</a>
-      </Section>
+     <Section id="rsvp" title="RSVP" sub={C.rsvpBy}>
+  <iframe
+    className="rsvp-frame"
+    src={C.rsvpEmbed}
+    title="RSVP form"
+    loading="lazy"
+  >
+    Loading…
+  </iframe>
+  <a className="btn o" href={C.rsvpEmbed.replace("?embedded=true", "")} target="_blank" rel="noopener noreferrer">
+    Trouble loading? Open the form
+  </a>
+</Section>
 
       <footer>With love, {C.a} &amp; {C.b} ♡</footer>
     </>
